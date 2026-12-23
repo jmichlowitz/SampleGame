@@ -6,7 +6,9 @@ rotate counter-clockwise or the right arrow key to rotate clockwise. Holding
 both keys stops rotation. Rotation pauses when the window is unfocused.
 Resizing keeps the triangle centered and scales it proportionally.
 
-The engine library is a Git submodule at `external/GameEngine` and points to
+The repository contains the TriangleGame project in `TriangleGame/` and the
+GameEngine project in the sibling `GameEngine/` directory. GameEngine is a Git
+submodule at `GameEngine/` and points to
 `https://github.com/jmichlowitz/GameEngine.git`. Clone the game with its
 submodule so the engine is checked out automatically:
 
@@ -45,7 +47,7 @@ git submodule update --init --recursive
    & "$env:VCPKG_ROOT\bootstrap-vcpkg.bat"
    ```
 
-3. Open a **Developer PowerShell for Visual Studio**, change to the project
+3. Open a **Developer PowerShell for Visual Studio**, change to the repository
    folder, and configure, build, and run:
 
    ```powershell
@@ -67,7 +69,7 @@ git submodule update --init --recursive
    brew install cmake sfml
    ```
 
-2. From the project folder, configure, build, and run:
+2. From the repository folder, configure, build, and run:
 
    ```sh
    cmake -S . -B build \
@@ -79,7 +81,7 @@ git submodule update --init --recursive
 ## Visual Studio Code
 
 Install the **CMake Tools** (`ms-vscode.cmake-tools`) and **C/C++**
-(`ms-vscode.cpptools`) extensions. Open the project folder, select an MSVC x64
+(`ms-vscode.cpptools`) extensions. Open the repository folder, select an MSVC x64
 kit on Windows or the Apple Clang kit on macOS, and set the same vcpkg
 toolchain and triplet or `CMAKE_PREFIX_PATH` values described above. Then run
 **CMake: Configure** and **CMake: Build**.
