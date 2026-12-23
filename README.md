@@ -55,10 +55,10 @@ git submodule update --init --recursive
      -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_ROOT\scripts\buildsystems\vcpkg.cmake" `
      -DVCPKG_TARGET_TRIPLET=x64-windows
    cmake --build build --config Release
-   .\build\Release\game.exe
+   .\build\Release\TriangleGame.exe
    ```
 
-   For a single-configuration CMake generator, run `.\build\game.exe` instead.
+   For a single-configuration CMake generator, run `.\build\TriangleGame.exe` instead.
 
 ## macOS setup
 
@@ -75,13 +75,16 @@ git submodule update --init --recursive
    cmake -S . -B build \
      -DCMAKE_PREFIX_PATH="$(brew --prefix sfml)"
    cmake --build build
-   ./build/game
+   ./build/TriangleGame
    ```
 
 ## Visual Studio Code
 
 Install the **CMake Tools** (`ms-vscode.cmake-tools`) and **C/C++**
 (`ms-vscode.cpptools`) extensions. Open the repository folder, select an MSVC x64
-kit on Windows or the Apple Clang kit on macOS, and set the same vcpkg
-toolchain and triplet or `CMAKE_PREFIX_PATH` values described above. Then run
-**CMake: Configure** and **CMake: Build**.
+kit on Windows or the Apple Clang kit on macOS. The workspace uses the vcpkg
+installation at `%USERPROFILE%\vcpkg` on Windows. If vcpkg is installed
+elsewhere, update `CMAKE_TOOLCHAIN_FILE` in `.vscode/settings.json`. On macOS,
+set `CMAKE_PREFIX_PATH` to the Homebrew SFML prefix. Run **CMake: Configure**;
+on Windows, press **F5** to build and launch `TriangleGame` with the configured
+C++ debugger.
