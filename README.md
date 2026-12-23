@@ -6,10 +6,19 @@ rotate counter-clockwise or the right arrow key to rotate clockwise. Holding
 both keys stops rotation. Rotation pauses when the window is unfocused.
 Resizing keeps the triangle centered and scales it proportionally.
 
-CMake fetches the GameEngine library from
-`https://github.com/jmichlowitz/GameEngine.git` during configuration. You do
-not need to clone the engine separately. The first configure needs Git and
-network access.
+The engine library is a Git submodule at `external/GameEngine` and points to
+`https://github.com/jmichlowitz/GameEngine.git`. Clone the game with its
+submodule so the engine is checked out automatically:
+
+```sh
+git clone --recurse-submodules https://github.com/jmichlowitz/TriangleGame.git
+```
+
+If you already cloned the game without the submodule, run:
+
+```sh
+git submodule update --init --recursive
+```
 
 ## Requirements
 
