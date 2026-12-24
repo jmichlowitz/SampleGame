@@ -138,11 +138,10 @@ Install the **CMake Tools** (`ms-vscode.cmake-tools`) and **C/C++**
 (`ms-vscode.cpptools`) extensions. Check out the game with its engine submodule
 as described in [Checkout](#checkout), then open the repository folder.
 
-On Windows, select an MSVC x64 kit. The workspace uses the vcpkg installation
-at `%USERPROFILE%\vcpkg`. If vcpkg is installed elsewhere, update
-`CMAKE_TOOLCHAIN_FILE` in `.vscode/settings.json`. Run **CMake: Configure**,
-then press **F5** to build and launch `SampleGame` with the configured C++
-debugger.
+On Windows, the workspace uses the vcpkg installation at
+`%USERPROFILE%\vcpkg`. If vcpkg is installed elsewhere, update the
+`CMAKE_TOOLCHAIN_FILE` argument in `.vscode/tasks.json`. Press **F5** to
+configure, build, and launch the Debug executable with the C++ debugger.
 
 On macOS, select the Apple Clang kit. Edit `.vscode/settings.json` to remove
 `CMAKE_TOOLCHAIN_FILE` and `VCPKG_TARGET_TRIPLET`, then set
