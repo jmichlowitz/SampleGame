@@ -1,4 +1,4 @@
-# TriangleGame
+# SampleGame
 
 A minimal C++17 game using the GameEngine library and SFML 3. It opens a
 960-by-540 window and draws a colored triangle. Hold the left arrow key to
@@ -20,7 +20,7 @@ Each platform setup section below installs these tools and libraries.
 
 ## Checkout
 
-The repository contains the TriangleGame project in `TriangleGame/` and the
+The repository contains the SampleGame project in `SampleGame/` and the
 GameEngine project in the `GameEngine/` directory. GameEngine is a Git
 submodule at `GameEngine/` that points to
 `https://github.com/jmichlowitz/GameEngine.git`. The build uses this submodule
@@ -30,8 +30,8 @@ To check out the game and get the engine as a submodule, clone with
 `--recurse-submodules`:
 
 ```sh
-git clone --recurse-submodules https://github.com/jmichlowitz/TriangleGame.git
-cd TriangleGame
+git clone --recurse-submodules https://github.com/jmichlowitz/SampleGame.git
+cd SampleGame
 ```
 
 If you already cloned the game without the submodule, change to the repository
@@ -78,12 +78,12 @@ The output must show a commit hash before `GameEngine`.
    repository folder, then configure, build, and run the game:
 
    ```powershell
-   cd path\to\TriangleGame
+   cd path\to\SampleGame
    cmake -S . -B build `
      -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_ROOT\scripts\buildsystems\vcpkg.cmake" `
      -DVCPKG_TARGET_TRIPLET=x64-windows
    cmake --build build --config Release
-   .\build\Release\TriangleGame.exe
+   .\build\Release\SampleGame.exe
    ```
 
    The first configure reads `vcpkg.json` and installs SFML 3 with vcpkg. This
@@ -92,7 +92,7 @@ The output must show a commit hash before `GameEngine`.
    `$env:VCPKG_ROOT = "$env:USERPROFILE\vcpkg"` and configure again.
 
    For a single-configuration CMake generator, run
-   `.\build\TriangleGame.exe` instead.
+   `.\build\SampleGame.exe` instead.
 
 ## macOS setup
 
@@ -125,7 +125,7 @@ The output must show a commit hash before `GameEngine`.
    cmake -S . -B build \
      -DCMAKE_PREFIX_PATH="$(brew --prefix sfml)"
    cmake --build build
-   ./build/TriangleGame
+   ./build/SampleGame
    ```
 
    `$(brew --prefix sfml)` gives the Homebrew SFML folder on both Apple Silicon
@@ -141,7 +141,7 @@ as described in [Checkout](#checkout), then open the repository folder.
 On Windows, select an MSVC x64 kit. The workspace uses the vcpkg installation
 at `%USERPROFILE%\vcpkg`. If vcpkg is installed elsewhere, update
 `CMAKE_TOOLCHAIN_FILE` in `.vscode/settings.json`. Run **CMake: Configure**,
-then press **F5** to build and launch `TriangleGame` with the configured C++
+then press **F5** to build and launch `SampleGame` with the configured C++
 debugger.
 
 On macOS, select the Apple Clang kit. Edit `.vscode/settings.json` to remove
@@ -159,5 +159,5 @@ Apple Silicon:
 
 Run `brew --prefix sfml` to get the exact folder on your Mac. Then run
 **CMake: Configure** and **CMake: Build**. To launch the game, run
-`./build/TriangleGame` from the repository folder in Terminal. The included
+`./build/SampleGame` from the repository folder in Terminal. The included
 F5 launch configuration uses the Windows debugger and is for Windows only.

@@ -1,9 +1,9 @@
 /**
- * @file TriangleGame.cpp
- * @brief Implements the TriangleGame class.
+ * @file SampleGame.cpp
+ * @brief Implements the SampleGame class.
  */
 
-#include "TriangleGame.h"
+#include "SampleGame.h"
 
 #include "Input.h"
 #include "Renderer.h"
@@ -45,8 +45,8 @@ constexpr float referenceHeight = 540.0F;
 const sf::Color backgroundColor(20, 26, 36);
 }
 
-/// @copydoc TriangleGame::TriangleGame()
-TriangleGame::TriangleGame()
+/// @copydoc SampleGame::SampleGame()
+SampleGame::SampleGame()
     : triangle_(sf::PrimitiveType::Triangles, triangleVertices.size())
 {
     triangle_[0].color = sf::Color(250, 140, 64);
@@ -55,7 +55,7 @@ TriangleGame::TriangleGame()
 }
 
 /// @copydoc IGame::handleInput()
-void TriangleGame::handleInput(const Input& input)
+void SampleGame::handleInput(const Input& input)
 {
     const bool leftPressed =
         input.isKeyPressed(sf::Keyboard::Key::Left);
@@ -66,7 +66,7 @@ void TriangleGame::handleInput(const Input& input)
 }
 
 /// @copydoc IGame::update()
-void TriangleGame::update(float deltaSeconds)
+void SampleGame::update(float deltaSeconds)
 {
     if (rotationDirection_ != 0) {
         rotationRadians_ = std::fmod(
@@ -80,7 +80,7 @@ void TriangleGame::update(float deltaSeconds)
 }
 
 /// @copydoc IGame::render()
-void TriangleGame::render(Renderer& renderer)
+void SampleGame::render(Renderer& renderer)
 {
     const sf::Vector2u windowSize = renderer.getSize();
     const float width = static_cast<float>(windowSize.x);

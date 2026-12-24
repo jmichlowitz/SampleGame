@@ -1,6 +1,6 @@
 /**
- * @file TriangleGame.h
- * @brief Declares the TriangleGame class that rotates and draws a triangle.
+ * @file SampleGame.h
+ * @brief Declares the SampleGame class that rotates and draws a triangle.
  */
 
 #pragma once
@@ -16,13 +16,13 @@
  * key turns it clockwise. Holding both keys stops rotation. Drawing keeps the
  * triangle centered and scales it in proportion to the window size.
  */
-class TriangleGame : public IGame
+class SampleGame : public IGame
 {
 public:
     /**
      * @brief Creates the triangle and sets its vertex colors.
      */
-    TriangleGame();
+    SampleGame();
 
     /// @copydoc IGame::handleInput()
     void handleInput(const Input& input) override;

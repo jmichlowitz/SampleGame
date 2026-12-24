@@ -4,7 +4,7 @@
  */
 
 #include "Application.h"
-#include "TriangleGame.h"
+#include "SampleGame.h"
 
 /**
  * @brief Creates the game and application, then runs the application.
@@ -12,7 +12,7 @@
  */
 int main()
 {
-    TriangleGame game;
+    SampleGame game;
     Application application(game);
     return application.run();
 }
