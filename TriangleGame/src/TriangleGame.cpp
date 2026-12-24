@@ -105,7 +105,7 @@ void TriangleGame::render(Renderer& renderer)
         };
     }
 
-    renderer.clear(backgroundColor);
+    renderer.beginFrame(backgroundColor);
     renderer.draw(triangle_);
-    renderer.display();
+    renderer.endFrame();
 }
