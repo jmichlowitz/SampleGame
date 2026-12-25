@@ -1,28 +1,28 @@
 /**
  * @file SampleGame.h
- * @brief Declares the SampleGame class that rotates and draws a triangle.
+ * @brief Declares an interactive collision-algorithm visualizer.
  */
 
 #pragma once
 
+#include "Collision.h"
 #include "IGame.h"
 
-#include <SFML/Graphics.hpp>
+#include <array>
 
 /**
- * @brief Game that draws a colored triangle rotated by the arrow keys.
+ * @brief Displays and interactively tests the engine collision algorithms.
  *
- * The left arrow key turns the triangle counter-clockwise. The right arrow
- * key turns it clockwise. Holding both keys stops rotation. Drawing keeps the
- * triangle centered and scales it in proportion to the window size.
+ * The four panels cover rectangle/rectangle, circle/circle,
+ * convex-polygon/convex-polygon, and circle/convex-polygon tests.
  */
 class SampleGame : public IGame
 {
 public:
     /**
-     * @brief Creates the triangle and sets its vertex colors.
+     * @brief Creates the visualizer with all test shapes at their defaults.
      */
-    SampleGame();
+    SampleGame() = default;
 
     /// @copydoc IGame::handleInput()
     void handleInput(const Input& input) override;
@@ -34,12 +34,12 @@ public:
     void render(Renderer& renderer) override;
 
 private:
-    /// Triangle vertices with fixed colors. Positions are set on each render.
-    sf::VertexArray triangle_;
+    /// Translation for the movable B shape in each test panel.
+    std::array<Vec2, 4> offsets_{};
 
-    /// Current rotation angle in radians, in the range [0, 2*pi).
-    float rotationRadians_ = 0.0F;
+    /// Panel whose B shape responds to movement input.
+    std::size_t selectedTest_ = 0U;
 
-    /// Rotation direction for the current frames: -1 right, 0 none, 1 left.
-    int rotationDirection_ = 0;
+    /// Direction held for the selected B shape.
+    Vec2 movementDirection_{0.0F, 0.0F};
 };

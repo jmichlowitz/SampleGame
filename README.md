@@ -1,10 +1,26 @@
 # SampleGame
 
-A minimal C++17 game using the GameEngine library and SFML 3. It opens a
-960-by-540 window and draws a colored triangle. Hold the left arrow key to
-rotate counter-clockwise or the right arrow key to rotate clockwise. Holding
-both keys stops rotation. Rotation pauses when the window is unfocused.
-Resizing keeps the triangle centered and scales it proportionally.
+A C++17 collision lab built with the GameEngine library and SFML 3. Its
+four-panel visualizer exercises axis-aligned rectangle, circle, convex
+polygon, and circle-versus-polygon collision tests. Overlapping shapes are
+shown in green with a minimum-translation-vector arrow; separated shapes are
+shown in red.
+
+Select a test with **1-4**, move its second shape with **WASD** or the **arrow
+keys**, and press **R** to reset all tests. The panels remain visible together
+so the same movement can be compared across each algorithm.
+
+Run the collision unit tests with:
+
+```sh
+ctest --test-dir build -C Debug --output-on-failure
+```
+
+The engine's `CollisionDetector` provides AABB overlap, circle/circle
+intersection, and separating-axis tests for convex polygons and
+circle/polygon pairs. Results include a normal pointing from shape A to shape
+B and a penetration depth; moving B by the result's MTV separates overlapping
+shapes. Edge-touching shapes are not considered overlapping.
 
 ## Requirements
 
